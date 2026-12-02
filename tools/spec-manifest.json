@@ -2,10 +2,10 @@
   "specTitle": "Pingen by Pingen GmbH",
   "specVersion": "2.0.0",
   "specUrl": "https://api.pingen.com/documentation/swagger-docs",
-  "lastSync": "2026-11-01",
-  "generatedFrom": "sha256:7958634a59259d6539a736ab7f5e53626fb0bfc8109eaba964c5b0887d7a9c78",
+  "lastSync": "2026-12-02",
+  "generatedFrom": "sha256:d82003c0be716af495dd108656ceafaae181eb3738f9af8ad0bf2c9c7b66f61d",
   "authDigest": "660617c10420",
-  "emptyPathCount": 182,
+  "emptyPathCount": 248,
   "operations": [
     {
       "id": "batches.cancel",
@@ -21,16 +21,16 @@
       "method": "POST",
       "path": "/organisations/{organisationId}/batches",
       "kind": "operation",
-      "digest": "91bea82615e1",
+      "digest": "a1d747d5c2ed",
       "sdk": "BatchService.CreateAsync — src/Pingen.Client/Pingen.Client/Batches/BatchService.cs",
-      "notes": "The relationships schema carries the bogus `required: [\"\"]` artifact, which the SDK ignores."
+      "notes": "The relationships schema carries the bogus `required: [\"\"]` artifact, which the SDK ignores. The spec's `channel_type` gained `fax`, `sms` and `peppol` (2026-12-02); the SDK sends only post, ebill and email and reads the value as a string, so responses of any channel deserialize."
     },
     {
       "id": "batches.delete",
       "method": "DELETE",
       "path": "/organisations/{organisationId}/batches/{batchId}",
       "kind": "operation",
-      "digest": "7e4a3ed40f34",
+      "digest": "e95db7d419f9",
       "sdk": "BatchService.DeleteAsync — src/Pingen.Client/Pingen.Client/Batches/BatchService.cs",
       "notes": "Pingen honours Idempotency-Key on POST and PATCH only, so the delete takes no PingenRequestOptions."
     },
@@ -57,27 +57,27 @@
       "method": "GET",
       "path": "/organisations/{organisationId}/batches",
       "kind": "operation",
-      "digest": "f4e5a9ff785a",
+      "digest": "49e8dad1599a",
       "sdk": "BatchService.ListAsync — src/Pingen.Client/Pingen.Client/Batches/BatchService.cs",
-      "notes": null
+      "notes": "The spec's `channel_type` gained `fax`, `sms` and `peppol` (2026-12-02); the SDK sends only post, ebill and email and reads the value as a string, so responses of any channel deserialize."
     },
     {
       "id": "batches.send",
       "method": "PATCH",
       "path": "/organisations/{organisationId}/batches/{batchId}/send",
       "kind": "operation",
-      "digest": "75fef3af8417",
+      "digest": "e249ffa24b7c",
       "sdk": "BatchService.SendAsync — src/Pingen.Client/Pingen.Client/Batches/BatchService.cs",
-      "notes": null
+      "notes": "The spec's `channel_type` gained `fax`, `sms` and `peppol` (2026-12-02); the SDK sends only post, ebill and email and reads the value as a string, so responses of any channel deserialize."
     },
     {
       "id": "batches.show",
       "method": "GET",
       "path": "/organisations/{organisationId}/batches/{batchId}",
       "kind": "operation",
-      "digest": "7b00f5534ee9",
+      "digest": "7ef54c5c35c3",
       "sdk": "BatchService.GetAsync — src/Pingen.Client/Pingen.Client/Batches/BatchService.cs",
-      "notes": null
+      "notes": "The spec's `channel_type` gained `fax`, `sms` and `peppol` (2026-12-02); the SDK sends only post, ebill and email and reads the value as a string, so responses of any channel deserialize."
     },
     {
       "id": "deliveries.ebills.cancel",
@@ -345,7 +345,7 @@
       "method": "GET",
       "path": "/organisations",
       "kind": "operation",
-      "digest": "6ae7c009f30a",
+      "digest": "9090cc7cb749",
       "sdk": "OrganisationService.ListAsync — src/Pingen.Client/Pingen.Client/Organisations/OrganisationService.cs",
       "notes": "OrganisationAttributes reads `default_country` and the three `limits_monthly_*_count` attributes as optional, since the live API leaves them out (staging, 2026-11-19)."
     },
@@ -390,7 +390,7 @@
       "method": "GET",
       "path": "/organisations/{organisationId}",
       "kind": "operation",
-      "digest": "022f9dd905c8",
+      "digest": "42f8044ae9aa",
       "sdk": "OrganisationService.GetAsync — src/Pingen.Client/Pingen.Client/Organisations/OrganisationService.cs",
       "notes": "OrganisationAttributes reads `default_country` and the three `limits_monthly_*_count` attributes as optional, since the live API leaves them out (staging, 2026-11-19)."
     },
@@ -399,7 +399,7 @@
       "method": "GET",
       "path": "/user/associations",
       "kind": "operation",
-      "digest": "858c2208a957",
+      "digest": "1603681d0df3",
       "sdk": "UserService.ListAssociationsAsync — src/Pingen.Client/Pingen.Client/Users/UserService.cs",
       "notes": "The endpoint needs the `user` scope, which components.securitySchemes omits."
     },
@@ -408,7 +408,7 @@
       "method": "GET",
       "path": "/user",
       "kind": "operation",
-      "digest": "1234dfbc407f",
+      "digest": "b35d397e2781",
       "sdk": "UserService.GetAsync — src/Pingen.Client/Pingen.Client/Users/UserService.cs",
       "notes": "The endpoint needs the `user` scope, which components.securitySchemes omits."
     },
@@ -453,36 +453,36 @@
       "method": "POST",
       "path": "/your-webhook-url-for-delivered",
       "kind": "webhook-payload",
-      "digest": "d40e75f68991",
+      "digest": "daf37e7260aa",
       "sdk": "WebhookDeliveredEvent — src/Pingen.Client/Pingen.Client/Webhooks/Payloads/WebhookDeliveredEvent.cs",
-      "notes": null
+      "notes": "The spec's `deliverable` relationship type gained `faxes`, `sms` and `peppols` (2026-12-02); `PingenType` names only the channels this client sends and the relationship type is read as a string."
     },
     {
       "id": "webhooks.payload.dispatched",
       "method": "POST",
       "path": "/your-webhook-url-for-dispatched",
       "kind": "webhook-payload",
-      "digest": "6a117d47336b",
+      "digest": "493e95d0946f",
       "sdk": "WebhookSentEvent — src/Pingen.Client/Pingen.Client/Webhooks/Payloads/WebhookSentEvent.cs",
-      "notes": "The spec names the path `dispatched` while the payload type and the subscribed category are `sent`."
+      "notes": "The spec names the path `dispatched` while the payload type and the subscribed category are `sent`. The spec's `deliverable` relationship type gained `faxes`, `sms` and `peppols` (2026-12-02); `PingenType` names only the channels this client sends and the relationship type is read as a string."
     },
     {
       "id": "webhooks.payload.issues",
       "method": "POST",
       "path": "/your-webhook-url-for-issues",
       "kind": "webhook-payload",
-      "digest": "7378ac62e2f7",
+      "digest": "86f5a818545d",
       "sdk": "WebhookIssueEvent — src/Pingen.Client/Pingen.Client/Webhooks/Payloads/WebhookIssueEvent.cs",
-      "notes": null
+      "notes": "The spec's `deliverable` relationship type gained `faxes`, `sms` and `peppols` (2026-12-02); `PingenType` names only the channels this client sends and the relationship type is read as a string."
     },
     {
       "id": "webhooks.payload.undeliverable",
       "method": "POST",
       "path": "/your-webhook-url-for-undeliverable",
       "kind": "webhook-payload",
-      "digest": "c1a3b1b3e058",
+      "digest": "63cec2fd5b58",
       "sdk": "WebhookUndeliverableEvent — src/Pingen.Client/Pingen.Client/Webhooks/Payloads/WebhookUndeliverableEvent.cs",
-      "notes": null
+      "notes": "The spec's `deliverable` relationship type gained `faxes`, `sms` and `peppols` (2026-12-02); `PingenType` names only the channels this client sends and the relationship type is read as a string."
     },
     {
       "id": "webhooks.show",
